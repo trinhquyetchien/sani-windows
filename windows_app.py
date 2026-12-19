@@ -65,13 +65,6 @@ _kernel32.SetEvent.restype = wintypes.BOOL
 _kernel32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
 _kernel32.WaitForSingleObject.restype = wintypes.DWORD
 _kernel32.GetCurrentThreadId.restype = wintypes.DWORD
-_user32.PeekMessageW.argtypes = [
-    ctypes.POINTER(MSG),
-    wintypes.HWND,
-    wintypes.UINT,
-    wintypes.UINT,
-    wintypes.UINT,
-]
 _user32.RegisterHotKey.argtypes = [
     wintypes.HWND,
     ctypes.c_int,
@@ -110,6 +103,15 @@ class MSG(ctypes.Structure):
         ("time", wintypes.DWORD),
         ("pt", POINT),
     ]
+
+
+_user32.PeekMessageW.argtypes = [
+    ctypes.POINTER(MSG),
+    wintypes.HWND,
+    wintypes.UINT,
+    wintypes.UINT,
+    wintypes.UINT,
+]
 
 
 def load_config() -> dict:
