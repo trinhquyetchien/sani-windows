@@ -74,12 +74,6 @@ _user32.RegisterHotKey.argtypes = [
 _user32.RegisterHotKey.restype = wintypes.BOOL
 _user32.UnregisterHotKey.argtypes = [wintypes.HWND, ctypes.c_int]
 _user32.UnregisterHotKey.restype = wintypes.BOOL
-_user32.GetMessageW.argtypes = [
-    ctypes.POINTER(MSG),
-    wintypes.HWND,
-    wintypes.UINT,
-    wintypes.UINT,
-]
 _user32.GetMessageW.restype = wintypes.BOOL
 _user32.PostThreadMessageW.argtypes = [
     wintypes.DWORD,
@@ -109,6 +103,12 @@ _user32.PeekMessageW.argtypes = [
     ctypes.POINTER(MSG),
     wintypes.HWND,
     wintypes.UINT,
+    wintypes.UINT,
+    wintypes.UINT,
+]
+_user32.GetMessageW.argtypes = [
+    ctypes.POINTER(MSG),
+    wintypes.HWND,
     wintypes.UINT,
     wintypes.UINT,
 ]
